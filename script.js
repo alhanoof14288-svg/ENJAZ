@@ -101,7 +101,18 @@ function saveTasks() {
 }
 
 // =====================================
-// 6. عرض المهام
+// 6. تنسيق التاريخ
+// =====================================
+
+function formatTaskDate(dateString) {
+
+    const [year, month, day] = dateString.split("-");
+
+    return `${day}/${month}/${year}`;
+}
+
+// =====================================
+// 7. عرض المهام
 // =====================================
 
 function displayTasks() {
@@ -112,10 +123,10 @@ function displayTasks() {
 
         const emptyItem = document.createElement("li");
         emptyItem.className = "empty-message";
-        emptyItem.textContent = "لا توجد مهام حاليًا، ابدأ بإضافة أول مهمة! 🌱";
+        emptyItem.textContent =
+            "لا توجد مهام حاليًا، ابدأ بإضافة أول مهمة! 🌱";
 
         taskList.appendChild(emptyItem);
-
     }
 
     tasks.forEach(function(task) {
@@ -140,11 +151,23 @@ function displayTasks() {
 
         details.appendChild(title);
 
+        // عرض التاريخ بصيغة DD/MM/YYYY
         if (task.date) {
 
             const date = document.createElement("small");
-            date.textContent = "موعد المهمة: " + task.date;
 
+            date.style.direction = "rtl";
+            date.style.unicodeBidi = "isolate";
+
+            date.append("موعد المهمة: ");
+
+            const dateValue = document.createElement("span");
+
+            dateValue.dir = "ltr";
+            dateValue.style.unicodeBidi = "isolate";
+            dateValue.textContent = formatTaskDate(task.date);
+
+            date.appendChild(dateValue);
             details.appendChild(date);
         }
 
@@ -164,7 +187,6 @@ function displayTasks() {
             } else {
                 showToast("تمت إعادة المهمة إلى القائمة.");
             }
-
         });
 
         // حذف المهمة
@@ -184,21 +206,19 @@ function displayTasks() {
             displayTasks();
 
             showToast("تم حذف المهمة.");
-
         });
 
         li.appendChild(info);
         li.appendChild(deleteBtn);
 
         taskList.appendChild(li);
-
     });
 
     updateProgress();
 }
 
 // =====================================
-// 7. إضافة مهمة جديدة
+// 8. إضافة مهمة جديدة
 // =====================================
 
 function addTask() {
@@ -240,11 +260,10 @@ taskInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         addTask();
     }
-
 });
 
 // =====================================
-// 8. تحديث الإحصائيات
+// 9. تحديث الإحصائيات
 // =====================================
 
 function updateProgress() {
@@ -276,14 +295,13 @@ function updateProgress() {
 }
 
 // =====================================
-// 9. تشغيل المهام عند فتح الموقع
+// 10. تشغيل المهام عند فتح الموقع
 // =====================================
 
 displayTasks();
 
-
 // =====================================
-// 10. مؤقت التركيز
+// 11. مؤقت التركيز
 // =====================================
 
 let timerSeconds = 25 * 60;
@@ -336,7 +354,6 @@ function startCountdown() {
                     ? "انتهى وقت المذاكرة! أحسنت 🎉"
                     : "انتهت الاستراحة، حان وقت العودة!"
             );
-
         }
 
     }, 1000);
@@ -379,7 +396,6 @@ function switchMode() {
 
         timerMode.textContent = "وقت المذاكرة";
         switchTimer.textContent = "الانتقال إلى الاستراحة";
-
     }
 
     resetCountdown();
