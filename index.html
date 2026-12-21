@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إنجاز | ENJAZ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- شريط التنقل -->
+
+    <nav class="navbar">
+
+        <div class="nav-logo">ENJAZ</div>
+
+        <div class="nav-links">
+
+            <a href="#home">الرئيسية</a>
+
+            <a href="#tasks">مهامي</a>
+
+            <a href="#timer">مؤقت التركيز</a>
+
+            <a href="#stats">إنجازاتي</a>
+
+        </div>
+
+    </nav>
+
+    <main>
+
+        <!-- الصفحة الرئيسية -->
+
+        <section class="welcome" id="home">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">مساحتك للنجاح والإنتاجية</span>
+
+                <h1 id="greeting">أهلاً بك في إنجاز</h1>
+
+                <p>نظّم وقتك، وحقق أهدافك.</p>
+
+                <a href="#tasks" class="main-button">ابدأ إنجازك</a>
+
+            </div>
+
+            <div class="welcome-icon">✦</div>
+
+        </section>
+
+        <!-- البطاقة التحفيزية -->
+
+        <section class="motivation-card">
+
+            <span>✧ كلمة اليوم</span>
+
+            <h3 id="quoteText">كل خطوة صغيرة تقربك من هدفك.</h3>
+
+        </section>
+
+        <!-- المهام -->
+
+        <section class="tasks" id="tasks">
+
+            <h2>مهامي الدراسية</h2>
+
+            <p class="section-description">
+
+                رتّب مهامك اليومية وتابع تقدمك خطوة بخطوة.
+
+            </p>
+
+            <div class="task-form">
+
+                <input
+
+                    type="text"
+
+                    id="taskInput"
+
+                    placeholder="اكتب المهمة هنا..."
+
+                >
+
+                <input type="date" id="taskDate">
+
+                <button id="addTaskBtn" type="button">
+
+                    + إضافة مهمة
+
+                </button>
+
+            </div>
+
+            <h3 class="list-title">قائمة المهام</h3>
+
+            <ul id="taskList"></ul>
+
+        </section>
+
+        <!-- الإحصائيات -->
+
+        <section class="progress-section" id="stats">
+
+            <h2>ملخص إنجازاتي</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+
+                    <span>📋</span>
+
+                    <p id="taskCount">عدد المهام: 0</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>✅</span>
+
+                    <p id="completedCount">المهام المكتملة: 0</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>⏳</span>
+
+                    <p id="remainingCount">المهام المتبقية: 0</p>
+
+                </div>
+
+            </div>
+
+            <div class="progress-details">
+
+                <p id="progressText">نسبة الإنجاز: 0%</p>
+
+                <div class="progress-bar">
+
+                    <div id="progressFill"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- مؤقت التركيز -->
+
+        <section class="timer-section" id="timer">
+
+            <h2>مؤقت التركيز</h2>
+
+            <p class="section-description">
+
+                خصص وقتك للتركيز وخذ استراحة تستحقها.
+
+            </p>
+
+            <div class="timer-box">
+
+                <h3 id="timerMode">وقت المذاكرة</h3>
+
+                <div id="timerDisplay">25:00</div>
+
+                <div class="timer-buttons">
+
+                    <button id="startTimer" type="button">ابدأ</button>
+
+                    <button id="pauseTimer" type="button">إيقاف مؤقت</button>
+
+                    <button id="resetTimer" type="button">إعادة ضبط</button>
+
+                </div>
+
+                <button id="switchTimer" class="switch-button" type="button">
+
+                    الانتقال إلى الاستراحة
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- الإشعارات -->
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <!-- التذييل -->
+
+    <footer>
+
+        <h3>ENJAZ | إنجاز</h3>
+
+        <p>نظّم وقتك، واصنع إنجازك.</p>
+
+        <p class="footer-copy">© 2026 جميع الحقوق محفوظة</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

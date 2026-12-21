@@ -1,0 +1,540 @@
+/* =========================
+   الألوان والإعدادات العامة
+========================= */
+
+:root {
+    --cream: #E9E7E0;
+    --sage: #A8B5A2;
+    --dark-green: #52645D;
+    --beige: #D5CBBE;
+    --white: #FFFFFF;
+    --text: #35443D;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* =========================
+   شريط التنقل
+========================= */
+
+.navbar {
+    background-color: var(--dark-green);
+    color: var(--white);
+    padding: 16px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.nav-logo {
+    color: var(--cream);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--beige);
+}
+
+/* =========================
+   المحتوى الرئيسي
+========================= */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+section {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+h2 {
+    color: var(--dark-green);
+    margin-bottom: 8px;
+    font-size: 25px;
+}
+
+.section-description {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   الترحيب
+========================= */
+
+.welcome {
+    background: linear-gradient(120deg, #52645D, #74877A);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 240px;
+    overflow: hidden;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.welcome p {
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.welcome-label {
+    color: var(--beige);
+    font-size: 14px;
+}
+
+.welcome-icon {
+    color: rgba(255,255,255,0.2);
+    font-size: 130px;
+    padding: 15px;
+}
+
+.main-button {
+    display: inline-block;
+    background-color: var(--cream);
+    color: var(--dark-green);
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background-color: var(--beige);
+    transform: translateY(-3px);
+}
+
+/* =========================
+   البطاقة التحفيزية
+========================= */
+
+.motivation-card {
+    background-color: var(--beige);
+    border-right: 5px solid var(--dark-green);
+    padding: 22px 25px;
+    border-radius: 15px;
+}
+
+.motivation-card span {
+    color: var(--dark-green);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.motivation-card h3 {
+    margin-top: 8px;
+    font-size: 19px;
+    color: var(--text);
+}
+
+/* =========================
+   نموذج إضافة المهام
+========================= */
+
+.task-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px;
+    border: 1px solid var(--beige);
+    border-radius: 10px;
+    background-color: #FAF9F6;
+    outline: none;
+}
+
+.task-form input:focus {
+    border-color: var(--dark-green);
+}
+
+.task-form button,
+.timer-buttons button {
+    background-color: var(--dark-green);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.task-form button:hover,
+.timer-buttons button:hover {
+    background-color: #3E5048;
+    transform: translateY(-2px);
+}
+
+.list-title {
+    margin: 20px 0 12px;
+    color: var(--dark-green);
+}
+
+#taskList {
+    list-style: none;
+}
+
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    background-color: #FAF9F6;
+    animation: appear 0.3s ease;
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.task-info input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--dark-green);
+    cursor: pointer;
+}
+
+.task-info span {
+    overflow-wrap: anywhere;
+}
+
+.task-info small {
+    display: block;
+    color: #888;
+    font-size: 12px;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.delete-btn {
+    background-color: #E9DAD5;
+    color: #854C43;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #DFC5BD;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    background-color: #FAF9F6;
+    border-radius: 12px;
+}
+
+/* =========================
+   الإحصائيات
+========================= */
+
+.progress-section h2 {
+    margin-bottom: 22px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background-color: var(--cream);
+    padding: 22px 10px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--beige);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.stat-card span {
+    font-size: 30px;
+}
+
+.stat-card p {
+    color: var(--dark-green);
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.progress-details {
+    margin-top: 20px;
+    padding: 18px;
+    background-color: var(--cream);
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 13px;
+    background-color: var(--beige);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background-color: var(--dark-green);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* =========================
+   مؤقت التركيز
+========================= */
+
+.timer-section {
+    text-align: center;
+}
+
+.timer-box {
+    background-color: var(--cream);
+    border: 1px solid var(--beige);
+    border-radius: 20px;
+    padding: 30px 20px;
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+.timer-box h3 {
+    color: var(--dark-green);
+    font-size: 22px;
+}
+
+#timerDisplay {
+    color: var(--dark-green);
+    font-size: 65px;
+    font-weight: bold;
+    direction: ltr;
+    margin: 15px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.switch-button {
+    margin-top: 18px;
+    background-color: var(--sage);
+    color: var(--text);
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.switch-button:hover {
+    background-color: var(--beige);
+}
+
+/* =========================
+   الإشعارات
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 50%;
+    transform: translate(50%, 20px);
+    background-color: var(--dark-green);
+    color: var(--white);
+    padding: 13px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 1000;
+    text-align: center;
+    max-width: 90%;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(50%, 0);
+}
+
+/* =========================
+   التذييل
+========================= */
+
+footer {
+    background-color: var(--dark-green);
+    color: var(--cream);
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 40px;
+}
+
+footer h3 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.footer-copy {
+    color: var(--beige);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* =========================
+   الحركات
+========================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   الجوال والأجهزة الصغيرة
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    main {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .welcome {
+        min-height: 200px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .welcome-icon {
+        font-size: 75px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .task-form input,
+    .task-form button {
+        width: 100%;
+    }
+
+    #timerDisplay {
+        font-size: 50px;
+    }
+
+    .timer-buttons button {
+        flex: 1;
+        min-width: 100px;
+    }
+}
