@@ -17,7 +17,10 @@
         <div class="nav-links">
             <a href="#home">الرئيسية</a>
             <a href="#tasks">مهامي</a>
-            <a href="#timer">مؤقت التركيز</a>
+            <a href="#calendar">التقويم</a>
+            <a href="#habits">العادات</a>
+            <a href="#timer">المؤقت</a>
+            <a href="#notes">الملاحظات</a>
             <a href="#stats">إنجازاتي</a>
         </div>
     </nav>
@@ -38,7 +41,10 @@
 
         <!-- البطاقة التحفيزية -->
         <section class="motivation-card">
-            <span>✧ كلمة اليوم</span>
+            <div class="motivation-header">
+                <span>✧ كلمة اليوم</span>
+                <button id="newQuoteBtn" class="secondary-btn" type="button">عبارة جديدة</button>
+            </div>
             <h3 id="quoteText">كل خطوة صغيرة تقربك من هدفك.</h3>
         </section>
 
@@ -73,7 +79,117 @@
             <ul id="taskList"></ul>
         </section>
 
-        <!-- الإحصائيات -->
+        <!-- التقويم الشهري -->
+        <section class="calendar-section" id="calendar">
+            <div class="section-head-row">
+                <div>
+                    <h2>التقويم الشهري</h2>
+                    <p class="section-description">
+                        استعرض مواعيد مهامك واضغط على أي يوم لعرض تفاصيله.
+                    </p>
+                </div>
+                <div class="calendar-controls">
+                    <button id="prevMonthBtn" class="secondary-btn" type="button">الشهر السابق</button>
+                    <span id="calendarMonthLabel" class="calendar-month-label"></span>
+                    <button id="nextMonthBtn" class="secondary-btn" type="button">الشهر التالي</button>
+                </div>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>السبت</span>
+                <span>الأحد</span>
+                <span>الإثنين</span>
+                <span>الثلاثاء</span>
+                <span>الأربعاء</span>
+                <span>الخميس</span>
+                <span>الجمعة</span>
+            </div>
+
+            <div id="calendarGrid" class="calendar-grid"></div>
+
+            <div id="selectedDayTasks" class="selected-day-box">
+                اختر يوماً من التقويم لعرض المهام المرتبطة به.
+            </div>
+        </section>
+
+        <!-- متتبع العادات اليومي -->
+        <section class="habits-section" id="habits">
+            <h2>متتبع العادات اليومي</h2>
+            <p class="section-description">
+                ابنِ عاداتك الإيجابية واحفظ إنجازك اليومي تلقائياً.
+            </p>
+
+            <div class="habit-form">
+                <input
+                    type="text"
+                    id="habitInput"
+                    placeholder="مثال: قراءة 20 صفحة، شرب الماء، مراجعة الدرس..."
+                >
+                <button id="addHabitBtn" type="button">+ إضافة عادة</button>
+            </div>
+
+            <ul id="habitList" class="habit-list"></ul>
+        </section>
+
+        <!-- مؤقت التركيز المطوّر -->
+        <section class="timer-section" id="timer">
+            <h2>مؤقت التركيز</h2>
+
+            <p class="section-description">
+                خصص وقتك للتركيز وخذ استراحة قصيرة أو طويلة تستحقها.
+            </p>
+
+            <div class="timer-box">
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="study" type="button">مذاكرة (25 د)</button>
+                    <button class="mode-btn" data-mode="shortBreak" type="button">استراحة قصيرة (5 د)</button>
+                    <button class="mode-btn" data-mode="longBreak" type="button">استراحة طويلة (15 د)</button>
+                </div>
+
+                <h3 id="timerMode">وقت المذاكرة</h3>
+
+                <div id="timerDisplay">25:00</div>
+
+                <div class="sessions-badge">
+                    الجلسات المكتملة اليوم: <strong id="sessionsCount">0</strong>
+                </div>
+
+                <div class="timer-buttons">
+                    <button id="startTimer" type="button">ابدأ</button>
+                    <button id="pauseTimer" type="button">إيقاف مؤقت</button>
+                    <button id="resetTimer" type="button">إعادة ضبط</button>
+                </div>
+
+                <button id="switchTimer" class="switch-button" type="button">
+                    الانتقال إلى الاستراحة
+                </button>
+            </div>
+        </section>
+
+        <!-- دفتر الملاحظات -->
+        <section class="notes-section" id="notes">
+            <div class="section-head-row">
+                <div>
+                    <h2>دفتر الملاحظات</h2>
+                    <p class="section-description">
+                        اكتب أفكارك وملخصاتك، وسيتم حفظها تلقائياً في متصفحك.
+                    </p>
+                </div>
+                <span id="notesStatus" class="notes-status">محفوظ تلقائياً ✓</span>
+            </div>
+
+            <textarea
+                id="notesArea"
+                rows="7"
+                placeholder="اكتب ملاحظاتك الدراسية أو أفكارك هنا..."
+            ></textarea>
+
+            <div class="notes-actions">
+                <button id="clearNotesBtn" class="delete-btn" type="button">مسح الملاحظات</button>
+            </div>
+        </section>
+
+        <!-- الإحصائيات والرسوم البيانية -->
         <section class="progress-section" id="stats">
             <h2>ملخص إنجازاتي</h2>
 
@@ -101,30 +217,14 @@
                     <div id="progressFill"></div>
                 </div>
             </div>
-        </section>
 
-        <!-- مؤقت التركيز -->
-        <section class="timer-section" id="timer">
-            <h2>مؤقت التركيز</h2>
-
-            <p class="section-description">
-                خصص وقتك للتركيز وخذ استراحة تستحقها.
-            </p>
-
-            <div class="timer-box">
-                <h3 id="timerMode">وقت المذاكرة</h3>
-
-                <div id="timerDisplay">25:00</div>
-
-                <div class="timer-buttons">
-                    <button id="startTimer" type="button">ابدأ</button>
-                    <button id="pauseTimer" type="button">إيقاف مؤقت</button>
-                    <button id="resetTimer" type="button">إعادة ضبط</button>
+            <div class="chart-card">
+                <h3>إحصائيات أسبوعية (المهام المنجزة وجلسات التركيز)</h3>
+                <canvas id="weeklyChart" width="900" height="280"></canvas>
+                <div class="chart-legend">
+                    <span><i class="dot tasks-dot"></i> المهام المنجزة</span>
+                    <span><i class="dot sessions-dot"></i> جلسات التركيز</span>
                 </div>
-
-                <button id="switchTimer" class="switch-button" type="button">
-                    الانتقال إلى الاستراحة
-                </button>
             </div>
         </section>
 
