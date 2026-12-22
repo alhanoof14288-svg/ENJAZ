@@ -18,10 +18,10 @@
             <a href="#home">الرئيسية</a>
             <a href="#tasks">مهامي</a>
             <a href="#calendar">التقويم</a>
-            <a href="#habits">العادات</a>
+            <a href="#habits">إنجازاتي اليومية</a>
             <a href="#timer">المؤقت</a>
             <a href="#notes">الملاحظات</a>
-            <a href="#stats">إنجازاتي</a>
+            <a href="#stats">إحصائياتي</a>
         </div>
     </nav>
 
@@ -112,20 +112,30 @@
             </div>
         </section>
 
-        <!-- متتبع العادات اليومي -->
+        <!-- متتبع الإنجازات اليومي -->
         <section class="habits-section" id="habits">
-            <h2>متتبع العادات اليومي</h2>
-            <p class="section-description">
-                ابنِ عاداتك الإيجابية واحفظ إنجازك اليومي تلقائياً.
-            </p>
+            <div class="section-head-row">
+                <div>
+                    <h2>متتبع الإنجازات اليومي</h2>
+                    <p class="section-description">
+                        سجّل إنجازاتك اليومية وتابع ما أنجزته اليوم مع حفظ تلقائي.
+                    </p>
+                </div>
+                <span id="achievementsProgressBadge" class="habit-streak">إنجاز اليوم: 0 / 0 (0%)</span>
+            </div>
 
             <div class="habit-form">
                 <input
                     type="text"
                     id="habitInput"
-                    placeholder="مثال: قراءة 20 صفحة، شرب الماء، مراجعة الدرس..."
+                    placeholder="مثال: إنهاء ملخص الفصل، حل 5 مسائل، مراجعة الدرس..."
                 >
-                <button id="addHabitBtn" type="button">+ إضافة عادة</button>
+                <select id="achievementCategory" class="category-select" aria-label="تصنيف الإنجاز">
+                    <option value="دراسي">دراسي</option>
+                    <option value="شخصي">شخصي</option>
+                    <option value="تقني">تقني</option>
+                </select>
+                <button id="addHabitBtn" type="button">+ إضافة إنجاز</button>
             </div>
 
             <ul id="habitList" class="habit-list"></ul>

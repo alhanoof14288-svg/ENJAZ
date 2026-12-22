@@ -106,7 +106,6 @@ function loadJSON(key, fallback) {
 let tasks = loadJSON("enjazTasks", []);
 if (!Array.isArray(tasks)) tasks = [];
 
-// سجل يومي للمهام المنجزة وجلسات التركيز للرسم البياني الأسبوعي
 let weeklyActivity = loadJSON("enjazWeeklyActivity", {});
 
 function recordActivity(dateKey, field, delta) {
@@ -318,7 +317,6 @@ function drawWeeklyChart() {
     const chartW = width - padLeft - padRight;
     const chartH = height - padTop - padBottom;
 
-    // خطوط الشبكة
     ctx.strokeStyle = "#E9E7E0";
     ctx.lineWidth = 1;
     ctx.fillStyle = "#52645D";
@@ -334,7 +332,6 @@ function drawWeeklyChart() {
         ctx.fillText(String(val), 10, y + 4);
     }
 
-    // الأعمدة
     const groupW = chartW / days.length;
     const barW = Math.min(24, groupW * 0.28);
 
@@ -345,15 +342,12 @@ function drawWeeklyChart() {
         const taskH = (d.tasks / maxVal) * chartH;
         const sessionH = (d.sessions / maxVal) * chartH;
 
-        // عمود المهام المنجزة
         ctx.fillStyle = "#52645D";
         ctx.fillRect(centerX - barW - 3, padTop + chartH - taskH, barW, taskH);
 
-        // عمود جلسات التركيز
         ctx.fillStyle = "#A8B5A2";
         ctx.fillRect(centerX + 3, padTop + chartH - sessionH, barW, sessionH);
 
-        // اسم اليوم
         ctx.fillStyle = "#35443D";
         ctx.textAlign = "center";
         ctx.fillText(d.label, centerX, height - 16);
@@ -404,7 +398,6 @@ function renderCalendar() {
     calendarMonthLabel.textContent = `${arabicMonths[month]} ${year}`;
 
     const firstDay = new Date(year, month, 1);
-    // تحويل بداية الأسبوع لتكون السبت (0)
     const startOffset = (firstDay.getDay() + 1) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const todayKey = getTodayKey();
@@ -455,65 +448,95 @@ nextMonthBtn.addEventListener("click", function() {
 });
 
 // =====================================
-// 10. متتبع العادات اليومي
+// 10. متتبع الإنجازات اليومي
 // =====================================
 
 const habitInput = document.getElementById("habitInput");
+const achievementCategory = document.getElementById("achievementCategory");
 const addHabitBtn = document.getElementById("addHabitBtn");
 const habitList = document.getElementById("habitList");
+const achievementsProgressBadge = document.getElementById("achievementsProgressBadge");
 
-let habits = loadJSON("enjazHabits", []);
-if (!Array.isArray(habits)) habits = [];
+let achievements = loadJSON("enjazAchievements", null);
+if (!Array.isArray(achievements)) {
+    const legacyHabits = loadJSON("enjazHabits", []);
+    achievements = Array.isArray(legacyHabits)
+        ? legacyHabits.map(h => ({ ...h, category: h.category || "دراسي" }))
+        : [];
+}
 
-function saveHabits() {
-    localStorage.setItem("enjazHabits", JSON.stringify(habits));
+function saveAchievements() {
+    localStorage.setItem("enjazAchievements", JSON.stringify(achievements));
+}
+
+function updateAchievementsSummary() {
+    if (!achievementsProgressBadge) return;
+    const today = getTodayKey();
+    const total = achievements.length;
+    const doneToday = achievements.filter(item =>
+        Array.isArray(item.completedDates) && item.completedDates.includes(today)
+    ).length;
+    const percent = total === 0 ? 0 : Math.round((doneToday / total) * 100);
+    achievementsProgressBadge.textContent = `إنجاز اليوم: ${doneToday} / ${total} (${percent}%)`;
 }
 
 function renderHabits() {
     habitList.innerHTML = "";
 
-    if (habits.length === 0) {
+    if (achievements.length === 0) {
         const li = document.createElement("li");
         li.className = "empty-message";
-        li.textContent = "لا توجد عادات بعد، أضف أول عادة يومية لك! 🌿";
+        li.textContent = "لا توجد إنجازات مسجلة بعد، أضف أول إنجاز يومي لك! 🌟";
         habitList.appendChild(li);
+        updateAchievementsSummary();
         return;
     }
 
     const today = getTodayKey();
 
-    habits.forEach(habit => {
-        const completedDates = Array.isArray(habit.completedDates) ? habit.completedDates : [];
+    achievements.forEach(item => {
+        const completedDates = Array.isArray(item.completedDates) ? item.completedDates : [];
         const isDoneToday = completedDates.includes(today);
 
         const li = document.createElement("li");
 
+        const titleGroup = document.createElement("div");
+        titleGroup.className = "habit-title-group";
+
         const title = document.createElement("span");
-        title.textContent = habit.name;
+        title.textContent = item.name;
         if (isDoneToday) title.classList.add("completed");
+
+        const categoryBadge = document.createElement("span");
+        categoryBadge.className = "achievement-tag";
+        categoryBadge.textContent = item.category || "دراسي";
+
+        titleGroup.appendChild(title);
+        titleGroup.appendChild(categoryBadge);
 
         const meta = document.createElement("div");
         meta.className = "habit-meta";
 
         const streakBadge = document.createElement("span");
         streakBadge.className = "habit-streak";
-        streakBadge.textContent = `إجمالي الأيام: ${completedDates.length}`;
+        streakBadge.textContent = `أيام الإنجاز: ${completedDates.length}`;
 
         const toggleBtn = document.createElement("button");
         toggleBtn.type = "button";
         toggleBtn.className = `habit-check-btn ${isDoneToday ? "done" : ""}`;
-        toggleBtn.textContent = isDoneToday ? "أُنجز اليوم ✓" : "إنجاز اليوم";
+        toggleBtn.textContent = isDoneToday ? "تم الإنجاز ✓" : "تأكيد الإنجاز";
 
         toggleBtn.addEventListener("click", function() {
-            const idx = habit.completedDates.indexOf(today);
+            if (!Array.isArray(item.completedDates)) item.completedDates = [];
+            const idx = item.completedDates.indexOf(today);
             if (idx === -1) {
-                habit.completedDates.push(today);
-                showToast(`رائع! تم تسجيل عادة "${habit.name}" 🌟`);
+                item.completedDates.push(today);
+                showToast(`ممتاز! تم تسجيل إنجاز "${item.name}" 🎉`);
             } else {
-                habit.completedDates.splice(idx, 1);
-                showToast("تم إلغاء إنجاز اليوم للعادة.");
+                item.completedDates.splice(idx, 1);
+                showToast("تم إلغاء تأكيد إنجاز اليوم.");
             }
-            saveHabits();
+            saveAchievements();
             renderHabits();
         });
 
@@ -522,39 +545,42 @@ function renderHabits() {
         delBtn.className = "delete-btn";
         delBtn.textContent = "حذف";
         delBtn.addEventListener("click", function() {
-            habits = habits.filter(h => h.id !== habit.id);
-            saveHabits();
+            achievements = achievements.filter(a => a.id !== item.id);
+            saveAchievements();
             renderHabits();
-            showToast("تم حذف العادة.");
+            showToast("تم حذف الإنجاز.");
         });
 
         meta.appendChild(streakBadge);
         meta.appendChild(toggleBtn);
         meta.appendChild(delBtn);
 
-        li.appendChild(title);
+        li.appendChild(titleGroup);
         li.appendChild(meta);
         habitList.appendChild(li);
     });
+
+    updateAchievementsSummary();
 }
 
 function addHabit() {
     const name = habitInput.value.trim();
     if (!name) {
-        showToast("اكتب اسم العادة أولاً!");
+        showToast("اكتب وصف الإنجاز أولاً!");
         habitInput.focus();
         return;
     }
 
-    habits.push({
+    achievements.push({
         id: Date.now(),
         name,
+        category: achievementCategory ? achievementCategory.value : "دراسي",
         completedDates: []
     });
-    saveHabits();
+    saveAchievements();
     habitInput.value = "";
     renderHabits();
-    showToast("تمت إضافة العادة بنجاح ✨");
+    showToast("تمت إضافة الإنجاز بنجاح ✨");
 }
 
 addHabitBtn.addEventListener("click", addHabit);

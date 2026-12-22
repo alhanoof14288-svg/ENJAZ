@@ -31,6 +31,7 @@ body {
 
 button,
 input,
+select,
 textarea {
     font: inherit;
 }
@@ -220,7 +221,7 @@ h2 {
 }
 
 /* =========================
-   نموذج إضافة المهام
+   نموذج إضافة المهام والإنجازات
 ========================= */
 
 .task-form,
@@ -232,18 +233,26 @@ h2 {
 }
 
 .task-form input,
-.habit-form input {
+.habit-form input,
+.category-select {
     flex: 1;
-    min-width: 160px;
+    min-width: 140px;
     padding: 13px;
     border: 1px solid var(--beige);
     border-radius: 10px;
     background-color: #FAF9F6;
+    color: var(--text);
     outline: none;
+}
+
+.category-select {
+    flex: 0 0 auto;
+    min-width: 125px;
 }
 
 .task-form input:focus,
 .habit-form input:focus,
+.category-select:focus,
 #notesArea:focus {
     border-color: var(--dark-green);
 }
@@ -437,8 +446,24 @@ h2 {
 }
 
 /* =========================
-   متتبع العادات
+   متتبع الإنجازات اليومي
 ========================= */
+
+.habit-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.achievement-tag {
+    font-size: 11px;
+    background-color: var(--beige);
+    color: var(--dark-green);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: bold;
+}
 
 .habit-meta {
     display: flex;
@@ -818,6 +843,7 @@ footer h3 {
     .task-form input,
     .task-form button,
     .habit-form input,
+    .category-select,
     .habit-form button {
         width: 100%;
     }
